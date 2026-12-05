@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die elektrische Nervenzelle</title>
+  <meta name="description" content="Interaktive Erkundung von Nervenzelle, Biomembran, Spannungsmessung, Ruhepotenzial und Aktionspotenzial.">
+  <link rel="stylesheet" href="styles.css?v=9e4d5cf06b">
+  <script defer src="model.js?v=22d51684a9"></script>
+  <script defer src="visuals.js?v=9102ca7b50"></script>
+  <script defer src="intro.js"></script>
+  <script defer src="diffusion.js?v=fe2eb04222"></script>
+  <script defer src="app.js?v=c0509e5bec"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap top-line"><a id="trainer-return" href="../index.html">← Zum Klausurtrainer</a>
+      <div class="course"><span class="mark" aria-hidden="true">∿</span><span>Neurobiologie <span class="course-divider">/</span> Biologie LK Q2</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <h1>Die elektrische Nervenzelle</h1>
+      <p>Erkunde das Motoneuron, miss die Spannung am Axon und untersuche, wie sie sich verändern lässt.</p>
+    </div>
+
+    <nav class="tabs" aria-label="Versuchsbereich">
+      <button type="button" class="tab" data-mode="neuron" aria-pressed="true" aria-controls="neuron-panel">Motoneuron</button>
+      <button type="button" class="tab" data-mode="measurement" aria-pressed="false" aria-controls="measurement-panel">Spannung messen</button>
+      <button type="button" class="tab" data-mode="bilayer" aria-pressed="false" aria-controls="bilayer-panel">Biomembran</button>
+      <button type="button" class="tab" data-mode="distribution" aria-pressed="false" aria-controls="diffusion-panel potassium-step simulation-workspace">Ionenverteilung</button>
+      <button type="button" class="tab" data-mode="rest" aria-pressed="false" aria-controls="rest-controls">Ruhepotenzial · vorläufig</button>
+      <button type="button" class="tab" data-mode="spike" aria-pressed="false" aria-controls="spike-controls">Aktionspotenzial · vorläufig</button>
+    </nav>
+
+    <section class="intro-grid" id="neuron-panel" data-intro="neuron" aria-labelledby="neuron-title">
+      <figure class="card intro-art">
+        <header class="intro-art-head">
+          <h2 id="neuron-title">Aufbau einer Nervenzelle</h2>
+          <p>Vom Signaleingang zur Muskelfaser</p>
+        </header>
+        <canvas id="neuron-scene" class="intro-canvas neuron-canvas" role="img"
+          aria-label="Motoneuron mit Dendriten, Zellkörper, Axon und Endknöpfchen am Muskel."></canvas>
+        <figcaption class="intro-caption">Schematische Darstellung · Ausbreitung der Erregung entlang des Axons zum Muskel</figcaption>
+      </figure>
+      <aside class="card intro-side" aria-labelledby="neuron-choice">
+        <h2 id="neuron-choice">Bauteile erkunden</h2>
+        <div class="structure-options" role="group" aria-label="Bauteile des Motoneurons">
+          <button type="button" data-neuron-part="dendrites" aria-pressed="true">Dendriten</button>
+          <button type="button" data-neuron-part="soma" aria-pressed="false">Zellkörper</button>
+          <button type="button" data-neuron-part="axon" aria-pressed="false">Axon</button>
+          <button type="button" data-neuron-part="terminal" aria-pressed="false">Endknöpfchen</button>
+        </div>
+        <div class="structure-note" aria-live="polite">
+          <h3 id="neuron-part-label">Dendriten</h3>
+          <p id="neuron-part-text">Die verzweigten Fortsätze nehmen an vielen Stellen Signale anderer Nervenzellen auf.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="intro-grid" id="measurement-panel" data-intro="measurement" aria-labelledby="measurement-title" hidden>
+      <figure class="card intro-art measurement-art">
+        <header class="intro-art-head">
+          <div>
+            <h2 id="measurement-title">Spannung am Axon messen</h2>
+            <p>Axon im Querschnitt</p>
+          </div>
+          <div class="voltmeter">
+            <span>Spannung</span>
+            <output id="electrode-voltage" aria-live="polite">0 mV</output>
+          </div>
+        </header>
+        <canvas id="measurement-scene" class="intro-canvas electrode-canvas" tabindex="0" role="group"
+          aria-label="Messkammer mit feststehender Bezugselektrode und beweglicher Messelektrode"
+          aria-describedby="probe-guide"></canvas>
+        <figcaption class="intro-caption measurement-caption">
+          <span id="probe-position">Messspitze in der Außenlösung</span>
+          <button type="button" class="quiet" id="reset-probe">Messelektrode zurücksetzen</button>
+        </figcaption>
+      </figure>
+      <aside class="card intro-side" aria-labelledby="probe-task">
+        <h2 id="probe-task">Finde den Spannungsunterschied</h2>
+        <p id="probe-guide">Ziehe die <strong>rote Messelektrode</strong> mit Maus oder Finger frei durch die Messkammer. Du kannst einen Punkt auch antippen. Mit der Tastatur nutzt du die Pfeiltasten.</p>
+        <p>Die <strong>Bezugselektrode</strong> bleibt fest in der Außenlösung. Vergleiche mehrere Messpunkte und achte darauf, an welcher Grenze sich der Messwert ändert.</p>
+        <details>
+          <summary>Erklärung anzeigen</summary>
+          <p>Liegen beide Spitzen in der Außenlösung, zeigt das Gerät im Modell 0 mV an. Liegt die Messspitze im Axon, zeigt es −70 mV an. Das bedeutet, dass es innen gegenüber außen negativer ist. Gemessen wird jeweils an der Spitze der Elektrode.</p>
+        </details>
+      </aside>
+    </section>
+
+    <section class="intro-grid" id="bilayer-panel" data-intro="bilayer" aria-labelledby="bilayer-title" hidden>
+      <figure class="card intro-art">
+        <header class="intro-art-head">
+          <h2 id="bilayer-title">Aufbau der Biomembran</h2>
+          <p>Ausschnitt aus der Membran des Axons</p>
+        </header>
+        <canvas id="bilayer-scene" class="intro-canvas bilayer-canvas" role="img"
+          aria-label="Zwei Phospholipidschichten mit hydrophilen Köpfen und hydrophoben Schwänzen. Kanal und Transporter durchspannen die Membran."></canvas>
+        <figcaption class="intro-caption">Schematische Darstellung · Die Proteine sitzen in der Lipiddoppelschicht</figcaption>
+      </figure>
+      <aside class="card intro-side" aria-labelledby="bilayer-choice">
+        <h2 id="bilayer-choice">Bestandteile vergleichen</h2>
+        <div class="structure-options" role="group" aria-label="Bestandteile der Biomembran">
+          <button type="button" data-bilayer-part="lipid" aria-pressed="true">Phospholipide</button>
+          <button type="button" data-bilayer-part="channel" aria-pressed="false">Ionenkanal</button>
+          <button type="button" data-bilayer-part="transporter" aria-pressed="false">Transporter</button>
+        </div>
+        <div class="structure-note" aria-live="polite">
+          <h3 id="bilayer-part-label">Phospholipide</h3>
+          <p id="bilayer-part-text">Die hydrophilen Köpfe zeigen zur wässrigen Umgebung. Die hydrophoben Schwänze liegen einander zugewandt im Inneren der Doppelschicht.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="intro-grid" id="diffusion-panel" aria-labelledby="diffusion-title" hidden>
+      <figure class="card intro-art diffusion-art">
+        <header class="intro-art-head">
+          <h2 id="diffusion-title" tabindex="-1">Diffusion beobachten</h2>
+          <p>Ungeladene Teilchen in zwei gleich großen Kammern</p>
+        </header>
+        <div class="diffusion-counts">
+          <span>Links <strong id="diffusion-left">24</strong> Teilchen</span>
+          <span>Rechts <strong id="diffusion-right">6</strong> Teilchen</span>
+        </div>
+        <canvas id="diffusion-scene" class="intro-canvas diffusion-canvas" role="img"
+          aria-label="Zwei gleich große Kammern mit Teilchen und einer verschließbaren Öffnung in der Mitte."></canvas>
+        <figcaption class="intro-caption">
+          <span id="diffusion-gate" role="status">Öffnung geschlossen</span>
+          <span>Der goldene Ring markiert ein Teilchen.</span>
+        </figcaption>
+      </figure>
+      <aside class="card intro-side" aria-labelledby="diffusion-task">
+        <h2 id="diffusion-task">Triff eine Vorhersage</h2>
+        <p>Wie verändern sich die Teilchenzahlen links und rechts, sobald du die Öffnung freigibst?</p>
+        <div class="diffusion-actions">
+          <button type="button" class="primary" id="diffusion-open">Öffnung freigeben</button>
+          <button type="button" class="quiet" id="diffusion-motion" hidden>Pausieren</button>
+          <button type="button" class="quiet" id="diffusion-reset">Zurücksetzen</button>
+        </div>
+        <div class="setting" id="diffusion-speed-control">
+          <label for="diffusion-speed">Tempo <output id="diffusion-speed-value" for="diffusion-speed" aria-live="off">100 %</output></label>
+          <input id="diffusion-speed" type="range" min="25" max="100" step="25" value="100" aria-valuetext="100 Prozent des normalen Tempos">
+          <div class="endpoints"><span>Langsam</span><span>Normal</span></div>
+        </div>
+        <p>Verfolge einzelne Teilchen und vergleiche die Zahlen. In welche Richtungen passieren die Teilchen die Öffnung?</p>
+        <details>
+          <summary>Erklärung anzeigen</summary>
+          <p>Teilchen bewegen sich zufällig. Anfangs passieren im Mittel mehr Teilchen die Öffnung von links nach rechts als umgekehrt. Der Unterschied in der Konzentration heißt <strong>Konzentrationsgefälle</strong>. Die Diffusion führt netto von der höheren zur niedrigeren Konzentration.</p>
+          <p>Bei ungefähr gleicher Konzentration wechseln im Mittel gleich viele Teilchen in beide Richtungen. In der Simulation mit wenigen Teilchen schwanken die Zahlen sichtbar.</p>
+        </details>
+        <button type="button" class="primary" id="to-potassium">Zum K⁺-Versuch →</button>
+      </aside>
+    </section>
+
+    <header class="experiment-heading" id="potassium-step" hidden>
+      <h2 id="potassium-heading" tabindex="-1">K⁺-Versuch</h2>
+      <button type="button" class="quiet" id="back-to-diffusion">← Zurück zum Diffusionsexperiment</button>
+    </header>
+
+    <div class="workspace" id="simulation-workspace" hidden>
+      <section class="card membrane" aria-labelledby="membrane-heading">
+        <header class="membrane-head">
+          <div>
+            <h2 id="membrane-heading">An der Membran</h2>
+            <p id="membrane-caption">Positive und negative Ionen</p>
+          </div>
+          <div class="meter" aria-label="Aktuelles Membranpotenzial"><strong id="voltage">0,0</strong><span>mV</span></div>
+        </header>
+        <div class="membrane-view">
+          <canvas id="membrane" role="img" aria-label="Schematische Zellmembran mit Ionen und Kanälen. Die Ionenströme stehen unter der Abbildung."></canvas>
+          <span class="compartment outside">Außen</span>
+          <span class="compartment inside">Innen</span>
+        </div>
+        <div class="k-forces" id="k-forces" aria-label="Zwei Einflüsse auf Kaliumionen. Die Pfeillänge zeigt ihre relative Stärke." hidden>
+          <div class="k-force concentration-force"><span aria-hidden="true">↑</span><div><strong>Konzentrationsgefälle</strong><small>Innen sind mehr K⁺-Ionen vorhanden. Das begünstigt den Durchtritt nach außen.</small></div></div>
+          <div class="k-force electric-force"><span aria-hidden="true">↓</span><div><strong>Elektrische Anziehung</strong><small>Das negative Zellinnere zieht K⁺-Ionen an. Das begünstigt den Durchtritt nach innen.</small></div></div>
+        </div>
+        <div class="legend">
+          <span><i class="ion sodium"></i> Natrium <b>Na⁺</b></span>
+          <span><i class="ion potassium"></i> Kalium <b>K⁺</b></span>
+          <div id="negative-legend" class="negative-legend">
+            <span><i class="ion chloride"></i> Chlorid <b>Cl⁻</b></span>
+            <span><i class="ion anions"></i> Weitere Anionen <b>A⁻</b></span>
+          </div>
+          <div class="motion-controls">
+            <label class="motion-option"><input id="motion" type="checkbox" checked> Ionen animieren</label>
+            <button type="button" class="speed-toggle" id="slow" aria-pressed="false"
+              title="Ionenanimation und Kurvenverlauf auf ein Viertel der Geschwindigkeit verlangsamen">Langsamer</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card controls" aria-labelledby="controls-heading">
+        <div class="section-top">
+          <h2 id="controls-heading">Versuch einstellen</h2>
+          <button type="button" class="quiet" id="reset">Zurücksetzen</button>
+        </div>
+        <div id="distribution-controls">
+          <p class="intro-text">Vergleiche die K⁺-Konzentration innen und außen. Beim Öffnen der Kanäle wird die Membran nur für K⁺-Ionen durchlässig.</p>
+          <table class="concentrations">
+            <caption>Aktuelle Ionenverteilung in mmol/l</caption>
+            <thead><tr><th scope="col">Ion</th><th scope="col">Außen</th><th scope="col">Innen</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Na⁺</th><td>145</td><td>15</td></tr>
+              <tr class="k-concentrations"><th scope="row">K⁺</th><td id="current-k-out">5,000</td><td id="current-k-in">140,000</td></tr>
+              <tr><th scope="row">Cl⁻</th><td>120</td><td>10</td></tr>
+              <tr><th scope="row">A⁻</th><td>30</td><td>145</td></tr>
+            </tbody>
+          </table>
+          <p class="k-transfer"><span>Netto nach außen verlagertes K⁺</span><output id="k-transfer" aria-live="off">0,0 µmol/l</output></p>
+          <p class="hint">A⁻ steht für weitere negative Ladungen, innen vor allem an organischen Molekülen. Die Werte sind Modellwerte.</p>
+          <p class="intro-text"><strong>Vorhersage.</strong> In welche Richtung bewegen sich direkt nach dem Öffnen netto mehr K⁺-Ionen?</p>
+          <button type="button" class="primary" id="open-potassium">K⁺-Kanäle öffnen</button>
+          <p class="hint">Nach dem Öffnen siehst du die Pfeile <a href="#membrane-heading">an der Membranzeichnung</a>. Die Erklärungen stehen direkt darunter.</p>
+          <div class="setting">
+            <label for="potassium-speed">Tempo <output id="potassium-speed-value" for="potassium-speed" aria-live="off">100 %</output></label>
+            <input id="potassium-speed" type="range" min="25" max="100" step="25" value="100" aria-valuetext="100 Prozent des normalen Tempos">
+            <div class="endpoints"><span>Langsam</span><span>Normal</span></div>
+          </div>
+          <div class="k-stages" id="k-stages" role="group" aria-labelledby="k-stages-label" hidden>
+            <p id="k-stages-label">Zustände vergleichen</p>
+            <button type="button" class="quiet" data-k-stage="before" aria-pressed="false">Vor dem Öffnen</button>
+            <button type="button" class="quiet" data-k-stage="during" aria-pressed="false">Im Verlauf</button>
+            <button type="button" class="quiet" data-k-stage="equilibrium" aria-pressed="false">Gleichgewicht</button>
+          </div>
+        </div>
+        <div id="rest-controls" hidden>
+          <div class="setting">
+            <label for="outside-k">Kalium außen <output id="outside-k-value" for="outside-k">5 mmol/l</output></label>
+            <input id="outside-k" type="range" min="2" max="40" step="1" value="5">
+            <div class="endpoints"><span>2 mmol/l</span><span>40 mmol/l</span></div>
+          </div>
+          <div class="setting">
+            <label for="leak-na">Na⁺-Durchlässigkeit <output id="leak-na-value" for="leak-na">4 %</output></label>
+            <input id="leak-na" type="range" min="0" max="20" step="1" value="4" aria-describedby="leak-hint">
+            <div class="endpoints"><span>0 %</span><span>20 %</span></div>
+            <p id="leak-hint" class="hint">Im Verhältnis zur K⁺-Durchlässigkeit.</p>
+          </div>
+          <table class="concentrations">
+            <caption>Ionenkonzentrationen in mmol/l</caption>
+            <thead><tr><th scope="col">Ion</th><th scope="col">Außen</th><th scope="col">Innen</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Na⁺</th><td>145</td><td>15</td></tr>
+              <tr><th scope="row">K⁺</th><td id="table-k">5</td><td>140</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="spike-controls" hidden>
+          <div class="setting">
+            <label for="strength">Reizstärke <output id="strength-value" for="strength">16 µA/cm²</output></label>
+            <input id="strength" type="range" min="0" max="35" step="1" value="16">
+            <div class="endpoints"><span>0 µA/cm²</span><span>35 µA/cm²</span></div>
+          </div>
+          <button type="button" class="primary" id="stimulate">Reiz auslösen</button>
+        </div>
+      </section>
+
+      <section class="card chart" aria-labelledby="chart-heading">
+        <header class="chart-head">
+          <div><h2 id="chart-heading">Membranpotenzial</h2><p>Spannung innen gegenüber außen</p></div>
+          <span id="phase" class="phase" aria-live="polite">Ausgangsverteilung</span>
+        </header>
+        <canvas id="trace" role="img" aria-label="Kurve des Membranpotenzials in Millivolt über der Zeit in Millisekunden."></canvas>
+        <div id="playback" class="playback" hidden>
+          <button type="button" id="play" class="quiet transport" disabled>Wiedergabe</button>
+          <input id="scrub" type="range" min="0" max="40" step=".1" value="0" aria-label="Zeitpunkt der Messung" disabled>
+          <output id="scrub-value" for="scrub">0,0 ms</output>
+        </div>
+        <p id="measurement" class="measurement">Zu Beginn sind beide Seiten elektrisch neutral.</p>
+      </section>
+
+      <section class="card investigate" aria-labelledby="investigate-heading">
+        <h2 id="investigate-heading">Erkundungsauftrag</h2>
+        <div id="distribution-investigate">
+          <p>Prüfe deine Vorhersage. Vergleiche die <strong>Pfeillängen</strong> im Verlauf und im Gleichgewicht. Erkläre, warum im Gleichgewicht gleich viele K⁺-Ionen in beide Richtungen gelangen, obwohl innen viel mehr K⁺ vorhanden ist.</p>
+          <details>
+            <summary>Erklärung anzeigen</summary>
+            <p>Bei 0 mV gibt es zunächst keinen elektrischen Vorteil für eine Richtung. Weil die K⁺-Konzentration innen höher ist, passieren nach dem Öffnen pro Zeit mehr K⁺-Ionen den Kanal von innen nach außen als umgekehrt. Dadurch wird die Innenseite der Membran gegenüber außen negativ.</p>
+            <p>Die Spannung erleichtert K⁺-Ionen den Durchtritt nach innen und erschwert ihn nach außen. Im Gleichgewicht gleicht dieser Vorteil beim Durchtritt nach innen die größere Zahl an K⁺-Ionen innen genau aus. Der Kanal bleibt offen. Pro Zeit wechseln im Mittel gleich viele K⁺-Ionen in beide Richtungen.</p>
+            <p>Nur sehr wenige Ionen müssen dafür die Membran passieren. Die Tabelle zeigt die kleine Konzentrationsänderung. In der Zeichnung bleibt die Zahl der Symbole in beiden Bereichen gleich, während die Ladungstrennung an der Membran hervorgehoben wird. Abseits der Membran bleibt die Flüssigkeit auf beiden Seiten nahezu elektrisch neutral.</p>
+          </details>
+        </div>
+        <div id="rest-investigate" hidden>
+          <p>Stelle <strong>Kalium außen</strong> erst auf 5, dann auf 20 mmol/l. Wie verändert sich das Ruhepotenzial?</p>
+          <p>Stelle den Ausgangswert wieder her und setze die <strong>Na⁺-Durchlässigkeit auf 0 %</strong>. In welche Richtung verschiebt sich das Potenzial?</p>
+          <details><summary>Erklärung anzeigen</summary><p>Mehr K⁺ außen verringert sein Konzentrationsgefälle. Das Ruhepotenzial wird weniger negativ. Bei 0 % Na⁺-Durchlässigkeit entspricht es im Modell dem K⁺-Gleichgewichtspotenzial.</p></details>
+        </div>
+        <div id="spike-investigate" hidden>
+          <p>Vergleiche <strong>5 und 16 µA/cm²</strong>. Bei welchem Reiz entsteht ein Aktionspotenzial?</p>
+          <p>Starte anschließend einen neuen Versuch mit einem stärkeren Einzelreiz. Vergleiche die Spitzen der ausgelösten Aktionspotenziale.</p>
+          <details><summary>Erklärung anzeigen</summary><p>Unterhalb der Schwelle entsteht nur eine kleine Spannungsänderung. Oberhalb der Schwelle öffnen sich spannungsabhängige Na⁺-Kanäle. Bei gleicher Ausgangslage erreichen die einzelnen Aktionspotenziale trotz unterschiedlicher Reizstärke annähernd dieselbe Höhe.</p></details>
+        </div>
+      </section>
+    </div>
+
+    <section class="card readings" id="simulation-readings" aria-labelledby="readings-heading" hidden>
+      <h2 id="readings-heading">Ionenströme am gewählten Zeitpunkt</h2>
+      <div>
+        <div><i class="ion sodium"></i><b>Na⁺</b><span id="na-flow">Kein Durchtritt im Modell</span></div>
+        <div><i class="ion potassium"></i><b>K⁺</b><span id="k-flow">Kanäle geschlossen</span></div>
+        <div class="distribution-flow"><i class="ion chloride"></i><b>Cl⁻</b><span>Kein Durchtritt im Modell</span></div>
+        <div class="distribution-flow"><i class="ion anions"></i><b>A⁻</b><span>Kein Durchtritt im Modell</span></div>
+      </div>
+    </section>
+  </main>
+  <noscript>Für die Simulation muss JavaScript im Browser aktiviert sein.</noscript>
+<script defer src="rueckweg.js"></script></body>
+</html>

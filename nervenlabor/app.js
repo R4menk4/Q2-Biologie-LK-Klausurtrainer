@@ -1,0 +1,320 @@
+"use strict";
+
+(() => {
+  const ui = id => document.getElementById(id);
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+  const potassiumSpeed = ui("potassium-speed");
+  const number = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const decimal = value => number.format(value).replace("-", "−");
+  const mv = value => decimal(value) + " mV";
+  const setText = (element, value) => {
+    if (element.textContent !== value) element.textContent = value;
+  };
+  const display = (id, value) => setText(ui(id), value);
+  const defaults = NeuralModel.CONTROL;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const restingValue = NeuralModel.restTarget(defaults.outsideK, defaults.leakNa);
+
+  const captions = {
+    distribution: "Positive und negative Ionen",
+    rest: "Leckkanäle und Ionenverteilung",
+    spike: "Spannungsabhängige Ionenkanäle",
+  };
+  const chargeTrace = NeuralModel.potassiumTrace(defaults.outsideK);
+  const closedTrace = {
+    ...chargeTrace,
+    samples: [{ ...chargeTrace.samples[0], potassium: 0, potassiumOpen: 0 }],
+  };
+  const stages = {
+    before: { run: closedTrace, elapsed: 0, running: false },
+    during: { run: chargeTrace, elapsed: 2, running: false },
+    equilibrium: { run: chargeTrace, elapsed: chargeTrace.duration, running: false },
+  };
+  const stageButtons = document.querySelectorAll("[data-k-stage]");
+  const concentration = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+  let mode = "neuron";
+  let showPotassium = false;
+  const onDiffusionStep = () => mode === "distribution" && !showPotassium;
+  let distribution = { ...stages.before };
+  let slow = false;
+  let motionClock = 0;
+  let rest = {
+    run: NeuralModel.restTrace(restingValue, defaults.outsideK, defaults.leakNa),
+    elapsed: 30,
+  };
+  let spike = inactiveSpike();
+  let spikeDirty = false;
+  ui("motion").checked = !reduceMotion.matches;
+
+  function readSettings() {
+    return {
+      strength: Number(ui("strength").value),
+    };
+  }
+
+  function inactiveSpike() {
+    const settings = { ...readSettings(), strength: 0 };
+    return {
+      settings, run: NeuralModel.spikeTrace(settings), elapsed: 40,
+      running: false, started: false, revealed: false,
+    };
+  }
+
+  function changeRest() {
+    const outsideK = Number(ui("outside-k").value);
+    const leakNa = Number(ui("leak-na").value);
+    const v = NeuralModel.sampleAt(rest.run, rest.elapsed).v;
+    rest = { run: NeuralModel.restTrace(v, outsideK, leakNa), elapsed: 0 };
+    if (reduceMotion.matches) rest.elapsed = rest.run.duration;
+    display("outside-k-value", outsideK + " mmol/l");
+    display("table-k", String(outsideK));
+    display("leak-na-value", leakNa + " %");
+  }
+
+  function changeSpikeSettings() {
+    const settings = readSettings();
+    display("strength-value", settings.strength + " µA/cm²");
+    spikeDirty = spike.started && settings.strength !== spike.settings.strength;
+  }
+
+  function startSpike() {
+    const settings = readSettings();
+    const run = NeuralModel.spikeTrace(settings);
+    spike = {
+      settings, run, elapsed: reduceMotion.matches ? run.duration : 0,
+      running: !reduceMotion.matches, started: true, revealed: reduceMotion.matches,
+    };
+    spikeDirty = false;
+    ui("scrub").max = run.duration;
+  }
+
+  function updateExperimentPanels() {
+    const diffusion = onDiffusionStep();
+    const simulation = Object.hasOwn(captions, mode) && !diffusion;
+    ui("diffusion-panel").hidden = !diffusion;
+    ui("potassium-step").hidden = mode !== "distribution" || diffusion;
+    ui("simulation-workspace").hidden = !simulation;
+    ui("simulation-readings").hidden = !simulation;
+    if (diffusion) NeuralDiffusion.draw();
+  }
+
+  function showDistributionStep(potassium) {
+    showPotassium = potassium;
+    updateExperimentPanels();
+    draw();
+    ui(potassium ? "potassium-heading" : "diffusion-title").focus();
+  }
+
+  function selectMode(next) {
+    if (next === mode) return;
+    if (mode === "spike") spike.running = false;
+    mode = next;
+    for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.mode === mode));
+    const simulation = Object.hasOwn(captions, mode);
+    updateExperimentPanels();
+    NeuralIntro.show(mode);
+    if (!simulation) return;
+    for (const name of Object.keys(captions)) {
+      ui(name + "-controls").hidden = name !== mode;
+      ui(name + "-investigate").hidden = name !== mode;
+    }
+    const showDistribution = mode === "distribution";
+    ui("negative-legend").hidden = !showDistribution;
+    ui("slow").hidden = showDistribution;
+    for (const field of document.querySelectorAll(".distribution-flow")) field.hidden = !showDistribution;
+    ui("playback").hidden = mode !== "spike";
+    display("membrane-caption", captions[mode]);
+    draw();
+  }
+
+  function setPotassiumStage(stage) {
+    distribution = { ...stages[stage] };
+    for (const button of stageButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.kStage === stage));
+    }
+    draw();
+  }
+
+  function openPotassium() {
+    ui("k-stages").hidden = false;
+    if (reduceMotion.matches) {
+      setPotassiumStage("equilibrium");
+      return;
+    }
+    distribution = { run: chargeTrace, elapsed: 0, running: true };
+    for (const button of stageButtons) button.setAttribute("aria-pressed", "false");
+    draw();
+  }
+
+  function reset() {
+    if (mode === "distribution") {
+      ui("k-stages").hidden = true;
+      setPotassiumStage("before");
+    } else if (mode === "rest") {
+      ui("outside-k").value = defaults.outsideK;
+      ui("leak-na").value = defaults.leakNa;
+      rest.run = NeuralModel.restTrace(restingValue, defaults.outsideK, defaults.leakNa);
+      rest.elapsed = rest.run.duration;
+      display("outside-k-value", defaults.outsideK + " mmol/l");
+      display("table-k", String(defaults.outsideK));
+      display("leak-na-value", defaults.leakNa + " %");
+    } else {
+      ui("strength").value = defaults.strength;
+      spike = inactiveSpike();
+      changeSpikeSettings();
+    }
+  }
+
+  function flow(current, tolerance) {
+    if (Math.abs(current) < tolerance) return "Kein nennenswerter Nettostrom";
+    return current > 0 ? "Netto nach außen" : "Netto nach innen";
+  }
+
+  function phaseFor(sample) {
+    if (mode === "distribution") {
+      if (!sample.potassiumOpen) return "Ausgangsverteilung";
+      return distribution.elapsed >= chargeTrace.duration ? "K⁺-Gleichgewicht" : "Ladungstrennung";
+    }
+    if (mode === "rest") return Math.abs(sample.v - rest.run.target) < .25 ? "Ruhezustand" : "Potenzial verändert sich";
+    if (!spike.started) return "Bereit";
+    const { baseline, peaks, duration } = spike.run;
+    if (spike.elapsed >= duration) return peaks.length ? "Versuch abgeschlossen" : "Kein Aktionspotenzial";
+    if (!peaks.length && sample.v > baseline + .8) return "Depolarisation ohne Aktionspotenzial";
+    const recent = peaks.filter(peak => peak.t <= sample.t).at(-1);
+    if (sample.rate > 9 && sample.v > -60 && (!recent || sample.t - recent.t > 2.5)) return "Depolarisation";
+    if (recent && sample.rate < -1 && sample.v > baseline - .8 && sample.t - recent.t < 8) return "Repolarisation";
+    if (recent && sample.v < baseline - 1) return "Nachhyperpolarisation";
+    return "Nahe dem Ruhewert";
+  }
+
+  function updateReadings(sample) {
+    display("voltage", decimal(sample.v));
+    display("phase", phaseFor(sample));
+    if (mode === "distribution") {
+      const open = Boolean(sample.potassiumOpen);
+      const equilibrium = distribution.elapsed >= chargeTrace.duration;
+      ui("k-forces").hidden = !open;
+      ui("open-potassium").disabled = distribution.running;
+      display("open-potassium", open ? (distribution.running ? "K⁺-Kanäle geöffnet" : "Verlauf erneut abspielen") : "K⁺-Kanäle öffnen");
+      display("current-k-out", concentration.format(sample.potassiumOut));
+      display("current-k-in", concentration.format(sample.potassiumIn));
+      display("k-transfer", decimal(sample.transferred * 1000) + " µmol/l");
+      display("na-flow", "Kein Durchtritt im Modell");
+      display("k-flow", !open ? "Kanäle geschlossen" : equilibrium ? "Kein Nettostrom" : "Netto nach außen");
+      display("measurement", !open
+        ? "Zu Beginn sind beide Seiten elektrisch neutral."
+        : equilibrium
+          ? "Im Gleichgewicht begünstigt die elektrische Anziehung den Durchtritt nach innen genauso stark, wie das Konzentrationsgefälle ihn nach außen begünstigt. Pro Zeit passieren im Mittel gleich viele K⁺-Ionen den Kanal in beide Richtungen."
+          : "Das Konzentrationsgefälle begünstigt weiterhin den Ausstrom. Je negativer das Zellinnere wird, desto stärker begünstigt die Spannung den Einstrom. Der Nettoausstrom nimmt ab.");
+      return;
+    }
+    const restMode = mode === "rest";
+    display("na-flow", flow(sample.sodium, restMode ? .25 : 3));
+    display("k-flow", flow(sample.potassium, restMode ? .25 : 3));
+    if (restMode) {
+      display("measurement", "Berechneter Ruhewert " + mv(rest.run.target) + " · gestrichelte Linie");
+      return;
+    }
+    const { started, elapsed, run, running, revealed } = spike;
+    const final = elapsed >= run.duration;
+    ui("play").disabled = !started;
+    ui("scrub").disabled = !started;
+    if (document.activeElement !== ui("scrub") || running) ui("scrub").value = started ? elapsed : 0;
+    display("scrub-value", decimal(started ? elapsed : 0) + " ms");
+    display("play", running ? "Pause" : final && started ? "Wiederholen" : "Abspielen");
+    if (spikeDirty) {
+      display("measurement", "Einstellungen geändert. Löse den Reiz für einen neuen Lauf aus.");
+    } else if (started && (final || revealed)) {
+      const count = run.peaks.length;
+      const result = count ? count + (count === 1 ? " Aktionspotenzial" : " Aktionspotenziale") : "Kein Aktionspotenzial";
+      const top = count ? " · Spitze " + mv(Math.max(...run.peaks.map(p => p.v))) : "";
+      display("measurement", result + top);
+    } else {
+      display("measurement", started ? "Die Markierung zeigt den Zeitpunkt des Einzelreizes." : "Ruhewert im Modell " + mv(run.baseline) + " · Löse einen Reiz aus.");
+    }
+  }
+
+  function draw() {
+    if (!Object.hasOwn(captions, mode) || onDiffusionStep()) return;
+    const visible = { distribution, rest, spike }[mode];
+    const sample = NeuralModel.sampleAt(visible.run, visible.elapsed);
+    NeuralVisuals.membrane(ui("membrane"), sample, {
+      mode,
+      outsideK: Number(ui("outside-k").value),
+      clock: ui("motion").checked ? motionClock : 0,
+    });
+    NeuralVisuals.trace(ui("trace"), visible.run, visible.elapsed, mode, mode === "spike" && spike.revealed);
+    updateReadings(sample);
+  }
+
+  for (const tab of tabs) tab.addEventListener("click", () => selectMode(tab.dataset.mode));
+  for (const id of ["outside-k", "leak-na"]) ui(id).addEventListener("input", changeRest);
+  ui("strength").addEventListener("input", changeSpikeSettings);
+  ui("slow").addEventListener("click", event => {
+    slow = !slow;
+    event.currentTarget.setAttribute("aria-pressed", String(slow));
+  });
+  potassiumSpeed?.addEventListener("input", () => {
+    display("potassium-speed-value", potassiumSpeed.value + " %");
+    potassiumSpeed.setAttribute("aria-valuetext", potassiumSpeed.value + " Prozent des normalen Tempos");
+  });
+  ui("reset").addEventListener("click", reset);
+  ui("to-potassium").addEventListener("click", () => showDistributionStep(true));
+  ui("back-to-diffusion").addEventListener("click", () => showDistributionStep(false));
+  ui("open-potassium").addEventListener("click", openPotassium);
+  for (const button of stageButtons) {
+    button.addEventListener("click", () => setPotassiumStage(button.dataset.kStage));
+  }
+  ui("stimulate").addEventListener("click", startSpike);
+  ui("play").addEventListener("click", () => {
+    if (spike.running) {
+      spike.running = false;
+    } else {
+      if (spike.elapsed >= spike.run.duration) spike.elapsed = 0;
+      spike.running = true;
+    }
+  });
+  ui("scrub").addEventListener("input", () => {
+    spike.elapsed = Number(ui("scrub").value);
+    spike.running = false;
+    spike.revealed = true;
+  });
+
+  let previous = 0;
+  function animate(now) {
+    const delta = now - previous;
+    if (delta >= 26) {
+      previous = now;
+      if (onDiffusionStep()) {
+        NeuralDiffusion.tick(delta);
+        requestAnimationFrame(animate);
+        return;
+      }
+      const tempo = mode === "distribution" ? Number(potassiumSpeed?.value ?? 100) / 100 : (slow ? .25 : 1);
+      const step = Math.min(delta, 80) * tempo;
+      if (Object.hasOwn(captions, mode) && ui("motion").checked && (mode !== "spike" || !spike.started || spike.running)) {
+        motionClock += step / 1000;
+      }
+      if (mode === "distribution") {
+        if (distribution.running) {
+          distribution.elapsed = Math.min(chargeTrace.duration, distribution.elapsed + step / 150);
+          if (distribution.elapsed === chargeTrace.duration) setPotassiumStage("equilibrium");
+        }
+      } else if (mode === "rest") {
+        rest.elapsed = Math.min(rest.run.duration, rest.elapsed + step / 47);
+      } else if (spike.running) {
+        spike.elapsed = Math.min(spike.run.duration, spike.elapsed + step / 103);
+        if (spike.elapsed >= spike.run.duration) {
+          spike.running = false;
+          spike.revealed = true;
+        }
+      }
+      draw();
+    }
+    requestAnimationFrame(animate);
+  }
+
+  draw();
+  requestAnimationFrame(animate);
+})();

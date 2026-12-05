@@ -1,0 +1,31 @@
+"use strict";
+// Die Nummern entsprechen der Auswahl im Kurs. Die Übungsnummer und die Teilaufgaben-ID verbinden jeden Eintrag mit beiden Lernwegen.
+const competencies=[
+ [1,"kohlenstoff",1,"Ich kann Kohlenstoffspeicher und Kohlenstoffflüsse in einem Modell unterscheiden.","tundra1"],
+ [2,"kohlenstoff",4,"Ich kann ein C-Atom über Fotosynthese, Nahrung und abgestorbene Biomasse bis zur Freisetzung als CO₂ verfolgen.","wespe-g"],
+ [4,"kohlenstoff",3,"Ich kann Zu- und Abflüsse bilanzieren und für einen Zeitraum begründen, ob ein System als Quelle oder Senke wirkt.","moor1"],
+ [5,"kohlenstoff",5,"Ich kann erklären, wie die Verbrennung fossiler Energieträger Kohlenstoff verlagert und den Treibhauseffekt verstärkt.","tundra2"],
+ [6,"kohlenstoff",6,"Ich kann am Auftauen von Permafrost eine verstärkende Rückkopplung erklären.","tundra2"],
+ [9,"stickstoff",1,"Ich kann N₂, Ammonium, Nitrit, Nitrat und organisch gebundenen Stickstoff unterscheiden und pflanzenverfügbare Formen benennen.","teich2"],
+ [10,"stickstoff",2,"Ich kann Fixierung, Ammonifikation, Nitrifikation, Denitrifikation und Assimilation ihren Stoffumwandlungen und Organismengruppen zuordnen.","teich2"],
+ [11,"stickstoff",6,"Ich kann einen vollständigen Stickstoffweg von der Atmosphäre über Pflanzenprotein zurück zur Atmosphäre erklären und die Rolle des Sauerstoffangebots einbeziehen.","teich2"],
+ [12,"stickstoff",4,"Ich kann bei Stickstoffwegen zwischen Transport und chemischer Umwandlung unterscheiden.","bach1"],
+ [13,"stickstoff",7,"Ich kann vorhersagen und begründen, wie ein Nährstoffeintrag unter gegebenen Bedingungen Biomassebildung, Abbau und Sauerstoffhaushalt eines Gewässers beeinflusst.","teich1"],
+ [14,"stickstoff",7,"Ich kann ökologische Messreihen und Vergleichsbedingungen auswerten, Beobachtung und mögliche Erklärung trennen und eine geeignete Kontrollmessung vorschlagen.","teich1"],
+ [15,"reflex",2,"Ich kann einen spinalen Reflexbogen vom Reiz über sensorischen Eingang und Verschaltung bis zur Muskelreaktion zeichnen und die Signalrichtung eintragen.","wege1"],
+ [16,"reflex",2,"Ich kann Reflexbewegung und bewusste Wahrnehmung getrennten Signalwegen zuordnen und für eine neue Situation die Folgen einer Unterbrechung ableiten.","wege1"],
+ [17,"reflex",3,"Ich kann eine willkürliche Reaktion mit einem spinalen Reflex vergleichen und beurteilen, welche Vorgänge eine gemessene Reaktionszeit erfasst.","reaktion1"],
+ [18,"motoneuron",1,"Ich kann ein Motoneuron zeichnen, Dendriten, Zellkörper, Axon und Endknöpfchen beschriften und die Signalrichtung angeben.","zeichnung1"],
+ [19,"motoneuron",2,"Ich kann für Dendriten, Zellkörper, Axon und Endknöpfchen jeweils erklären, wie ihr Bau zur Funktion passt.","zeichnung1"],
+ [20,"motoneuron",3,"Ich kann Erregungsleitung innerhalb des Motoneurons und Signalübertragung auf die Muskelfaser an einer Darstellung unterscheiden.","wege2"],
+ [21,"messung",1,"Ich kann einen Spannungswert aus der Lage von Mess- und Bezugselektrode deuten und das Vorzeichen erklären.","kammer1"],
+ [22,"membran",1,"Ich kann aus dem Bau der Lipiddoppelschicht ihre selektive Durchlässigkeit erklären und Kanal und Transporter anhand ihrer Funktionsweise unterscheiden.","modell1"],
+ [23,"ionen",1,"Ich kann die Bewegung einzelner ungeladener Teilchen vom Nettotransport unterscheiden und ein dynamisches Diffusionsgleichgewicht erklären.","diffusion1"],
+ [24,"ionen",2,"Ich kann die Verteilung von Na⁺ und K⁺ am Axon beschreiben und die Richtung des jeweiligen chemischen Antriebs ableiten.","verteilung1"],
+ [25,"ionen",4,"Ich kann beim Öffnen selektiver K⁺-Kanäle Ausstrom, Ladungstrennung und elektrische Gegenkraft erklären und begründen, warum der Nettostrom schließlich verschwindet.","kammer2"],
+ [26,"ruhe",1,"Ich kann das Ruhepotenzial mit Ionengradienten und selektiver Durchlässigkeit erklären und es vom reinen K⁺-Gleichgewichtspotenzial unterscheiden.","ruhe26"],
+ [28,"ruhe",2,"Ich kann bei unveränderten übrigen Bedingungen vorhersagen und begründen, wie eine höhere äußere K⁺-Konzentration das Ruhepotenzial verändert.","ruhefall1"],
+ [29,"aktion",4,"Ich kann eine Potenzialkurve lesen und zeichnen, Achsen und Schwelle markieren und ihre Phasen und Spannungsänderungen bestimmen.","aktionsfall1"],
+ [30,"aktion",1,"Ich kann den Verlauf eines Aktionspotenzials mit Kanalzuständen und der jeweiligen Richtung der Na⁺- und K⁺-Ströme erklären.","aktionsfall1"],
+ [31,"aktion",3,"Ich kann für einen erholten Axonabschnitt die Wirkung unter- und überschwelliger Einzelreize mit dem Alles-oder-nichts-Prinzip begründen.","schwelle1"]
+];

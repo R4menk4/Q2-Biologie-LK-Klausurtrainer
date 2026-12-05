@@ -1,0 +1,37 @@
+.visual-workspace{grid-template-columns:minmax(0,1fr)}
+.visual-workspace .rail{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.visual-workspace .rail h3,.visual-workspace .rail .actions,.visual-workspace .rail .course-link{margin:0}
+#workboard{margin:1rem 0}
+.board-guide{font-size:.93rem;color:var(--muted);max-width:83ch}
+.board-grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(210px,1fr);align-items:start;gap:16px;margin-top:.7rem}
+.board-grid figcaption{font-size:.83rem;color:var(--muted);margin:.42rem 0}
+.scene{position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;border-radius:14px;background:#1f4945}
+.scene-art,.path-overlay,.trace-chart{width:100%;height:100%;display:block}
+.path-overlay{position:absolute;inset:0;pointer-events:none}
+.chart-scene{aspect-ratio:7/3}
+.axis-labels{fill:#e2fff4;stroke:none;font:15px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.axis-labels path{stroke:#abcbbb}
+.scene .pin{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff9e0;background:#173f39;color:white;width:clamp(27px,3.8vw,40px);height:clamp(27px,3.8vw,40px);padding:0;border-radius:50%;font-weight:750;line-height:1;box-shadow:0 2px 6px #001c23a0;display:grid;place-items:center;z-index:2}
+.scene .pin[aria-pressed=true],.scene .pin:focus-visible{z-index:5}
+.scene .pin-label,.chemical{position:absolute;pointer-events:none;font-size:clamp(.65rem,1.1vw,.84rem);font-weight:700;line-height:1.08;border-radius:5px;padding:.2rem .36rem;background:#fff9e7;color:#233c32;box-shadow:0 1px 5px #102e3180}
+.scene .pin-label{top:calc(100% + 2px);left:50%;transform:translateX(-50%);width:max-content;max-width:125px}
+.chemical{transform:translate(-50%,-50%);white-space:nowrap;border:1px solid #537663}
+.deck{padding:13px;border:1px solid var(--line);border-radius:13px;background:#f3f7f3;display:grid;gap:6px;min-width:0}
+.deck h3{margin:0 .2rem .2rem;font-size:.95rem}
+.work-card,.field-key,.photo-slot{text-align:left;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.work-card{width:100%;display:flex;justify-content:space-between;align-items:center;gap:7px;line-height:1.26;padding:.54rem .72rem;cursor:grab;border-left:4px solid #6f9c87;font-size:.94rem}
+.work-card small{flex:none;font-size:.69rem;color:var(--teal)}
+#workboard [aria-pressed=true],#workboard .drop-hover{outline:3px solid #b8760c;outline-offset:1px;background:#ffedc2;color:#253626}
+.field-list,.photo-stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:.65rem 0}
+.field-key{display:flex;align-items:flex-start;gap:8px;font-size:.85rem;padding:.5rem .65rem;color:var(--ink);font-weight:500;background:#fbfcfa}
+.field-key b{min-width:1.45rem;height:1.45rem;display:grid;place-items:center;background:var(--mint);border-radius:50%;color:var(--teal)}
+.field-key em,.photo-slot em{display:block;color:#36594e;font-style:normal;font-weight:650;margin-top:.12rem}
+#workboard .right{border-color:#227248;box-shadow:inset 0 0 0 2px #5bbf83}
+#workboard .wrong{border-color:#9c4a18;box-shadow:inset 0 0 0 2px #e58b50}
+.board-foot{display:flex;gap:10px;align-items:center;min-height:1.8rem;color:var(--muted);font-size:.87rem}
+.board-foot button{padding:.3rem .6rem;font-size:.85rem}
+.photo-stations{margin:0}.photo-slot{padding:0;overflow:hidden;color:var(--ink)}
+.photo-slot img{display:block;width:100%;height:clamp(75px,9vw,136px);object-fit:cover}
+.photo-slot span{display:block;padding:.55rem .65rem;font-size:.87rem;line-height:1.3}
+@media(max-width:780px){.board-grid{grid-template-columns:1fr}.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.deck h3{grid-column:1/-1}.field-list{grid-template-columns:1fr}.scene .pin-label{max-width:70px;font-size:.65rem}.work-card{min-height:44px;font-size:.85rem}.work-card small{display:none}.scene .pin{min-width:27px;min-height:27px}.chart-scene{aspect-ratio:7/3}.chart-scene .pin-label{display:none}}
+@media(max-width:400px){.deck{padding:9px;gap:5px}.scene .pin-label{max-width:59px;font-size:.59rem}.scene .pin{width:26px;height:26px}.photo-slot span{font-size:.78rem}}
