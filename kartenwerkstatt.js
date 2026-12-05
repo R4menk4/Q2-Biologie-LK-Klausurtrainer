@@ -45,8 +45,7 @@ function startBoard(q,a,update){
   if(!slots.some(s=>s.id===field)||!slots.some(s=>s.id===card))delete placed[field];
  }
  // Fixed order makes returning to a saved attempt predictable.
- const cards=[...slots].sort((a,b)=>a.answer.localeCompare(b.answer,"de"));
- if(cards.every((card,i)=>card.id===slots[i].id))cards.push(cards.shift());
+ const cards=answerOrder(slots,q.title,i=>i).map(i=>slots[i]);
  const byId=id=>slots.find(s=>s.id===id);
  const placeIndex=id=>slots.findIndex(s=>placed[s.id]===id);
  const flag=s=>a.status && placed[s.id]?(placed[s.id]===s.id?"right":"wrong"):"";
