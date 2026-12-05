@@ -57,12 +57,31 @@ const el=id=>document.getElementById(id);
 const bind=(id,fn)=>el(id)?.addEventListener("click",fn);
 const topicLink=(id,label)=>{const t=topics.find(x=>x.id===id);return link(routeFor(t,next(t)),label);};
 const progress=(n,total)=>'<div aria-hidden="true" class="progress"><span style="width:'+100*n/total+'%"></span></div>';
+const scenes={
+ baum:["tree.jpg","Baumkrone eines Laubbaums"],
+ bach:["bach.webp","Bach zwischen einem Acker und einem bewachsenen Ufer"],
+ moor:["moor.webp","Flaches Wasser und Wollgras in einer wiedervernässten Moorlandschaft"],
+ tundra:["tundra.webp","Illustration eines Bodenprofils mit Eis im Permafrost"],
+ teich:["teich.webp","Stillgewässer mit Schilf und Uferpflanzen"],
+ nervenzelle:["neuron.webp","Räumliches Modell einer Nervenzelle mit verzweigten Fortsätzen"],
+ messplatz:["messplatz.webp","Mikroelektrode über einer Messkammer am Mikroskop"],
+ rueckziehen:["reflex.webp","Eine Hand zieht sich vom Rand eines heißen Backblechs zurück"],
+ membran:["membran.jpg","Räumliches Modell einer Biomembran mit eingelagerten Proteinen"]
+};
+const topicScenes={kohlenstoff:"baum",stickstoff:"bach",reflex:"rueckziehen",motoneuron:"nervenzelle",messung:"messplatz",membran:"membran",ionen:"membran",ruhe:"nervenzelle",aktion:"messplatz"};
+const caseScenes={moor:"moor",tundra:"tundra",bach:"bach",teiche:"teich",wege:"rueckziehen",kammer:"messplatz",membranmodell:"membran",ruhefall:"nervenzelle",aktionsfall:"messplatz",potenzialkurve:"nervenzelle"};
+function sceneImage(key,layout){
+ const scene=scenes[key];
+ if(!scene)return "";
+ const isCard=layout==="card";
+ return '<img class="scene scene-'+layout+'" src="bilder/'+scene[0]+'" alt="'+(isCard?'':esc(scene[1]))+'" decoding="async" '+(isCard?'loading="lazy"':'')+'>';
+}
 function dashboard(){
  const core=topics.filter(t=>t.group!=="Vorläufig"),total=core.reduce((n,t)=>n+t.tasks.length,0),completed=core.reduce((n,t)=>n+count(t),0);
  const current=core.find(t=>count(t)<t.tasks.length);
  main.innerHTML='<section class="hero"><div class="hero-copy"><h1>Klausurtraining<br>Ökologie &amp; Neurobiologie</h1><p>Verfolge Stoffe durch ein Ökosystem und Signale durch eine Nervenzelle. Wende beides anschließend auf unbekanntes Material an.</p>'+link(current?routeFor(current,next(current)):"klausur",completed===0?"Mit dem Lernweg beginnen":current?"Lernweg fortsetzen":"Zum Klausurtraining")+'</div><figure><img src="bilder/tree.jpg" alt="Baum als lebender Kohlenstoffspeicher"></figure></section>'+
  '<div class="actions"><a class="button" href="#kompetenzen">Meine Selbst-Checkliste öffnen</a></div><div class="section-head"><h2>Dein Lernweg</h2><span class="muted">'+completed+' von '+total+' Aufgaben im Kernstoff bearbeitet</span></div>'+progress(completed,total)+
- ["Ökologie","Neurobiologie","Vorläufig"].map(g=>'<div class="section-head"><h2>'+g+'</h2></div>'+(g==="Vorläufig"?'<p class="lede">Diese Übungen zu Ruhe- und Aktionspotenzial kannst du separat ausprobieren. Über ihren Klausurumfang entscheidet die Lehrkraft nach dem Unterricht.</p>':'')+'<div class="cards">'+topics.filter(t=>t.group===g).map(t=>'<a class="card" href="#'+routeFor(t,next(t))+'"><h3>'+t.name+'</h3><p>'+t.desc+'</p><span class="end">'+count(t)+' / '+t.tasks.length+' bearbeitet　→</span></a>').join("")+'</div>').join("");
+ ["Ökologie","Neurobiologie","Vorläufig"].map(g=>'<div class="section-head"><h2>'+g+'</h2></div>'+(g==="Vorläufig"?'<p class="lede">Diese Übungen zu Ruhe- und Aktionspotenzial kannst du separat ausprobieren. Über ihren Klausurumfang entscheidet die Lehrkraft nach dem Unterricht.</p>':'')+'<div class="cards">'+topics.filter(t=>t.group===g).map(t=>'<a class="card" href="#'+routeFor(t,next(t))+'">'+sceneImage(topicScenes[t.id],"card")+'<h3>'+t.name+'</h3><p>'+t.desc+'</p><span class="end">'+count(t)+' / '+t.tasks.length+' bearbeitet　→</span></a>').join("")+'</div>').join("");
 }
 function drawExercise(t,i,focus=false){
  const q=t.tasks[i],a=record(t,i),opts=q.type==="match"?[...new Set(q.pairs.map(p=>p[1]))].sort((a,b)=>a.localeCompare(b,"de")):[];
@@ -79,7 +98,7 @@ function drawExercise(t,i,focus=false){
    return '<div class="feedback"><strong>Richtig.</strong><p>'+esc(q.why)+'</p></div>';};
  main.innerHTML=link("lernweg","← Lernweg","toplink")+'<h1>'+t.name+'</h1><p class="lede">'+t.desc+'</p><div class="tasks" aria-label="Aufgaben">'+t.tasks.map((_,k)=>'<a class="button '+(done(t,k)?'done':'')+'" aria-label="Aufgabe '+(k+1)+(done(t,k)?', bearbeitet':'')+'" '+(i===k?'aria-current="step"':'')+' href="#'+routeFor(t,k)+'">'+(k+1)+'</a>').join("")+'</div>'+
  '<div class="workspace '+(q.type==="board"?'visual-workspace':'')+'"><section class="panel"><p class="eyebrow">'+t.group+' · Aufgabe '+(i+1)+' von '+t.tasks.length+'</p><h2>'+esc(q.title)+'</h2><p>'+esc(q.ask)+'</p>'+fields+'<div class="actions">'+btn("check",q.type==="written"?"Mit Musterlösung vergleichen":"Antwort prüfen",true)+btn("hint",a.hint?"Tipp schließen":"Tipp")+'</div><p class="hint" id="hint-text" '+(a.hint?'':'hidden')+'>'+esc(q.hint)+'</p><div id="feedback" aria-live="polite">'+feedback()+'</div>'+'<div class="actions">'+(i+1<t.tasks.length?link(routeFor(t,i+1),"Nächste Aufgabe →"):link("lernweg","Zur Themenwahl"))+'</div></section>'+
- '<aside class="panel rail"><h3>Zum Vertiefen</h3>'+(t.lab?'<p>Erkunde die passende Station aus eurem Unterrichtsprogramm und überprüfe deine Vorhersage.</p><a class="button course-link" href="nervenlabor/index.html?station='+t.lab+'&amp;aufgabe='+routeFor(t,i)+'">Nervenlabor öffnen ↗</a>':'<p>Wende den Stoff an einer materialgestützten Klausuraufgabe an.</p>')+
+ '<aside class="panel rail">'+(q.type==="board"?"":sceneImage(topicScenes[t.id],"rail"))+'<h3>Zum Vertiefen</h3>'+(t.lab?'<p>Erkunde die passende Station aus eurem Unterrichtsprogramm und überprüfe deine Vorhersage.</p><a class="button course-link" href="nervenlabor/index.html?station='+t.lab+'&amp;aufgabe='+routeFor(t,i)+'">Nervenlabor öffnen ↗</a>':'<p>Wende den Stoff an einer materialgestützten Klausuraufgabe an.</p>')+
  '<div class="actions">'+link("fall/"+({kohlenstoff:"moor",stickstoff:"bach",reflex:"wege",motoneuron:"wege",messung:"kammer",membran:"membranmodell",ionen:"kammer",ruhe:"ruhefall",aktion:"aktionsfall"}[t.id]),"Passender Klausurfall")+'</div></aside></div>';
  const update=()=>{a.done=false;delete a.status;el("feedback").innerHTML="";save();const currentStep=main.querySelector('[aria-current="step"]');currentStep.classList.remove("done");currentStep.setAttribute("aria-label","Aufgabe "+(i+1));};
  if(q.type==="board")startBoard(q,a,update);
@@ -100,7 +119,7 @@ function drawExercise(t,i,focus=false){
 }
 function examHome(){
  main.innerHTML='<h1>Klausurtraining</h1><p class="lede">Werte das Material aus und formuliere deine Antworten. Nach der Abgabe eines Falls kannst du zu jeder Teilaufgabe den Erwartungshorizont öffnen und deinen Lösungsweg vergleichen.</p>'+
- ["Kernstoff","Vorläufig"].map(group=>'<div class="section-head"><h2>'+group+'</h2></div><div class="cards">'+blocks.filter(b=>Boolean(b.provisional)===(group==="Vorläufig")).map(b=>'<a class="card" href="#fall/'+b.id+'"><h3>'+esc(b.title)+'</h3><p>'+b.tasks.length+' Teilaufgaben · '+points(b)+' BE</p><span class="end">Fall öffnen　→</span></a>').join("")+'</div>').join("")+operatorCards();
+ ["Kernstoff","Vorläufig"].map(group=>'<div class="section-head"><h2>'+group+'</h2></div><div class="cards">'+blocks.filter(b=>Boolean(b.provisional)===(group==="Vorläufig")).map(b=>'<a class="card" href="#fall/'+b.id+'">'+sceneImage(caseScenes[b.id],"card")+'<h3>'+esc(b.title)+'</h3><p>'+b.tasks.length+' Teilaufgaben · '+points(b)+' BE</p><span class="end">Fall öffnen　→</span></a>').join("")+'</div>').join("")+operatorCards();
 }
 function points(b){return b.tasks.flatMap(t=>t.rubric).reduce((sum,[n])=>sum+n,0);}
 function originalLink(b){
@@ -111,7 +130,8 @@ function casePage(b){
  const revision=b.id==="wege"?3:2;
  if(a.revision!==revision && ["wege","kammer","ruhefall","aktionsfall"].includes(b.id)){a.submitted=false;a.revision=revision;save();}
  const submitted=!!a.submitted;
- main.innerHTML=(b.url?link("abitur","← Abituraufgaben","toplink"):link("klausur","← Klausurtraining","toplink"))+'<h1>'+esc(b.title)+'</h1><p class="lede">'+points(b)+' BE · '+(b.provisional?'Vorläufig':'Kernstoff')+'</p>'+
+ const photo=sceneImage(caseScenes[b.id],"case");
+ main.innerHTML=(b.url?link("abitur","← Abituraufgaben","toplink"):link("klausur","← Klausurtraining","toplink"))+'<div class="case-heading'+(photo?' illustrated':'')+'"><div><h1>'+esc(b.title)+'</h1><p class="lede">'+points(b)+' BE · '+(b.provisional?'Vorläufig':'Kernstoff')+'</p></div>'+photo+'</div>'+
  (b.url?'<p>'+esc(b.meta)+' · '+esc(b.part)+'</p><p>Digitale Übungsfassung mit eigenem Material und eigener Punkteverteilung.</p>'+originalLink(b):'')+
  '<section class="panel"><h2>Material 1</h2><p>'+esc(b.intro)+'</p>'+(b.chart?'<figure aria-label="Schematische Spannungskurve">'+voltageChart()+'</figure>':'')+'<div class="scroll"><table><caption class="muted">Material zu „'+esc(b.title)+'“</caption><thead><tr>'+b.data.heads.map(h=>'<th scope="col">'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+b.data.rows.map(row=>'<tr>'+row.map((v,k)=>k===0?'<th scope="row">'+esc(v)+'</th>':'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></section>'+
  '<section class="panel"><h2>Teilaufgaben</h2>'+b.tasks.map((t,i)=>{const d=a.answers[t.id]||={};const split=t.ask.indexOf(" ");return '<article class="exam-task" id="teil-'+t.id+'" tabindex="-1"><p class="eyebrow">'+(i+1)+'. '+esc(t.title)+' · '+t.rubric.reduce((sum,[n])=>sum+n,0)+' BE</p><p><strong>'+esc(t.ask.slice(0,split))+'</strong>'+esc(t.ask.slice(split))+'</p><label class="input-row">Deine Antwort'+text(t.id,d.value,submitted)+'</label><label><input type="checkbox" id="paper-'+t.id+'" '+(d.paper?'checked':'')+' '+(submitted?'disabled':'')+'> Auf Papier bearbeitet</label>'+

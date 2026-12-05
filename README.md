@@ -37,3 +37,17 @@ Die Karten lassen sich ziehen oder durch Auswählen von Karte und Ziel ablegen. 
 - NRW, LK-Beispielaufgabe für das Abitur ab 2025, „Ökosystem Reisfeld“, Teilaufgabe 3 mit M 1 und M 2. Die unbekannten Organismen und ihre Rolle werden im Originalmaterial eingeführt. [Beispielaufgabe](https://www.standardsicherung.schulministerium.nrw.de/system/files/media/document/file/biologie_lk_beispielaufgaben_ab_abitur2025gost.pdf#page=1)
 - Mecklenburg-Vorpommern, LK-Musterabitur ab 2025, Aufgabe 2.1: Kanalzustände und Ionenbewegungen beim Aktionspotenzial. [Musterprüfung](https://www.bildung-mv.de/export/sites/bildungsserver/.galleries/dokumente/pruefungen/BIOLOGIE_Musterpruefung-Leistungskurs.pdf#page=5)
 
+
+## Bildmotive im Lernweg und Klausurtraining
+
+Die Natur- und Laborszenen begleiten die Themenkarten, Übungen und Klausurfälle. Die Abbildungen sind Illustrationen. Für die Auswertung einer Aufgabe gelten die zugehörigen Tabellen und Diagramme.
+
+| Datei | Bildmotiv und Herkunft |
+| --- | --- |
+| [bach.webp](bilder/bach.webp) | Mit ImageGen erstellte Uferansicht eines Bachs am Ackerrand nach Regen. |
+| [moor.webp](bilder/moor.webp) | Mit ImageGen erstellte Moorlandschaft mit flachen Wasserflächen und Wollgras. |
+| [teich.webp](bilder/teich.webp) | Mit ImageGen erstelltes Stillgewässer mit Schilfgürtel und Ufervegetation. |
+| [neuron.webp](bilder/neuron.webp) | Mit ImageGen erstellte räumliche Modellansicht einer multipolaren Nervenzelle. |
+| [messplatz.webp](bilder/messplatz.webp) | Mit ImageGen erstellte Nahansicht von Glasmikroelektrode, Mikroskop und Messkammer. |
+| [reflex.webp](bilder/reflex.webp) | Mit ImageGen erstellte Alltagsszene zum Rückziehreflex am heißen Backblech. |
+| [tundra.webp](bilder/tundra.webp) | Verkleinertes Bodenprofil aus dem digitalen Permafrost-Mystery des LK, dort als KI-Illustration dokumentiert. |
