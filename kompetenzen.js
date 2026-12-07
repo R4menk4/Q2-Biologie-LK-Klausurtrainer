@@ -26,6 +26,5 @@ const competencies=[
  [26,"ruhe",1,"Ich kann das Ruhepotenzial mit Ionengradienten und selektiver Durchlässigkeit erklären und es vom reinen K⁺-Gleichgewichtspotenzial unterscheiden.","ruhe26"],
  [28,"ruhe",2,"Ich kann bei unveränderten übrigen Bedingungen vorhersagen und begründen, wie eine höhere äußere K⁺-Konzentration das Ruhepotenzial verändert.","ruhefall1"],
  [29,"aktion",4,"Ich kann eine Potenzialkurve lesen und zeichnen, Achsen und Schwelle markieren und ihre Phasen und Spannungsänderungen bestimmen.","aktionsfall1"],
- [30,"aktion",1,"Ich kann den Verlauf eines Aktionspotenzials mit Kanalzuständen und der jeweiligen Richtung der Na⁺- und K⁺-Ströme erklären.","aktionsfall1"],
- [31,"aktion",3,"Ich kann für einen erholten Axonabschnitt die Wirkung unter- und überschwelliger Einzelreize mit dem Alles-oder-nichts-Prinzip begründen.","schwelle1"]
+ [30,"aktion",1,"Ich kann den Verlauf eines Aktionspotenzials mit Kanalzuständen und der jeweiligen Richtung der Na⁺- und K⁺-Ströme erklären.","aktionsfall1"]
 ];

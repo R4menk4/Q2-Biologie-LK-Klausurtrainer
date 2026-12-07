@@ -44,7 +44,7 @@ const storageSlots={
  stickstoff:["landschaft-formen","landschaft-prozesse",2,3,4,5,"becken"],reflex:[1,"fuss","sport",3],
  motoneuron:["zeichnen","vier-teile",3],messung:["kurzmessung"],
  membran:["anschnitt","eigenschaften","vorhersage","wege","transfer"],ionen:[1,"verteilung",2,3],
- ruhe:["selektiv",2],aktion:["kurvenfeld",2,3,"kurve"]
+ ruhe:["selektiv",2],aktion:["kurvenfeld",2,"abfall-und-tiefpunkt","kurve"]
 };
 const record=(t,i)=>state.work["thema/"+t.id+"/"+storageSlots[t.id][i]]||={};
 const done=(t,i)=>!!record(t,i).done;

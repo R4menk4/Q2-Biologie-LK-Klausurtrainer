@@ -4,7 +4,7 @@
 
 ## Lernweg und Unterrichtsstand
 
-Die Selbst-Checkliste behält die ursprüngliche Nummerierung bei. Enthalten sind 1, 2, 4–6, 9–26 und 28–31. Jede Kompetenz führt direkt zu einer Übung und einer Klausurteilaufgabe. Unter „Vorläufig“ stehen 26 und 28–31. Beide Themen sind sofort zugänglich. Der Lernfortschritt und die Empfehlung „Lernweg fortsetzen“ berücksichtigen die 30 Aufgaben des Kernstoffs. Die sechs vorläufigen Übungen zu Ruhe- und Aktionspotenzial bleiben separat zugänglich. Eine abschließende Festlegung ihres Klausurumfangs steht noch aus.
+Die Selbst-Checkliste behält die ursprüngliche Nummerierung bei. Enthalten sind 1, 2, 4–6, 9–26 und 28–30. Jede Kompetenz führt direkt zu einer Übung und einer Klausurteilaufgabe. Unter „Vorläufig“ stehen 26 und 28–30. Beide Themen sind sofort zugänglich. Der Lernfortschritt und die Empfehlung „Lernweg fortsetzen“ berücksichtigen die 30 Aufgaben des Kernstoffs. Die sechs vorläufigen Übungen zu Ruhe- und Aktionspotenzial bleiben separat zugänglich. Eine abschließende Festlegung ihres Klausurumfangs steht noch aus.
 
 Die Spannungsmessung hat eine kurze Übung und einen knappen Bewertungsaspekt im Klausurtraining. Die fünf Membranübungen führen vom Erkennen der Bauteile über ihre Eigenschaften zu Vorhersagen, einem Vergleich und einer Transferaufgabe. Für den Bau des Motoneurons werden ausschließlich Dendriten, Zellkörper, Axon und Endknöpfchen verlangt. Kontexte wie die Moorfläche, Freilandbecken, Versuchsteiche, ein schmerzhafter Reiz am Fuß und eine bewusste Reaktion auf ein Signal ermöglichen Transfer.
 
