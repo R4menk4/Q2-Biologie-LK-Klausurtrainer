@@ -9,7 +9,7 @@ Interaktive Simulation für den Biologie-LK Q2 nach der Einstiegsdoppelstunde zu
 - **Biomembran.** Phospholipide, Ionenkanal und Transporter in der Lipiddoppelschicht vergleichen.
 - **Ionenverteilung.** Erst die Diffusion ungeladener Teilchen in zwei gleich großen Kammern beobachten und bei Bedarf das Tempo reduzieren. Anschließend K⁺-Kanäle öffnen und Konzentrationen, gegenläufige Triebkräfte und Ladungstrennung vor dem Öffnen, im Verlauf und im K⁺-Gleichgewicht vergleichen.
 - **Ruhepotenzial.** K⁺-Konzentration außen und relative Na⁺-Durchlässigkeit ändern. Ionenströme und Membranpotenzial vergleichen.
-- **Aktionspotenzial.** Einzelreize unterschiedlicher Stärke in unabhängigen Durchläufen auslösen und Schwelle, Kurvenverlauf sowie Ionenströme vergleichen. Nach dem Lauf lässt sich die Darstellung entlang der gemessenen Kurve zurückspulen.
+- **Aktionspotenzial.** Ein Aktionspotenzial mit einem fest eingestellten Reiz auslösen und Kurvenverlauf sowie Ionenströme vergleichen. Nach dem Lauf lässt sich die Darstellung entlang der gemessenen Kurve zurückspulen.
 - Die Versuchsbereiche enthalten kurze Arbeitsaufträge mit einer aufklappbaren Erklärung.
 
 Die interaktive Veränderung einzelner Parameter ist von [PhET Transport an Membranen](https://phet.colorado.edu/de/simulations/membrane-transport) und vom vorhandenen Lotka-Volterra-Lernprogramm des Kurses angeregt. Darstellung und Aufgaben sind für diese Einheit entwickelt.

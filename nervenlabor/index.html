@@ -247,11 +247,8 @@
           </table>
         </div>
         <div id="spike-controls" hidden>
-          <div class="setting">
-            <label for="strength">Reizstärke <output id="strength-value" for="strength">16 µA/cm²</output></label>
-            <input id="strength" type="range" min="0" max="35" step="1" value="16">
-            <div class="endpoints"><span>0 µA/cm²</span><span>35 µA/cm²</span></div>
-          </div>
+          <input id="strength" type="hidden" value="16">
+          <output id="strength-value" for="strength" hidden>16 µA/cm²</output>
           <button type="button" class="primary" id="stimulate">Reiz auslösen</button>
         </div>
       </section>
@@ -287,9 +284,9 @@
           <details><summary>Erklärung anzeigen</summary><p>Mehr K⁺ außen verringert sein Konzentrationsgefälle. Das Ruhepotenzial wird weniger negativ. Bei 0 % Na⁺-Durchlässigkeit entspricht es im Modell dem K⁺-Gleichgewichtspotenzial.</p></details>
         </div>
         <div id="spike-investigate" hidden>
-          <p>Vergleiche <strong>5 und 16 µA/cm²</strong>. Bei welchem Reiz entsteht ein Aktionspotenzial?</p>
-          <p>Starte anschließend einen neuen Versuch mit einem stärkeren Einzelreiz. Vergleiche die Spitzen der ausgelösten Aktionspotenziale.</p>
-          <details><summary>Erklärung anzeigen</summary><p>Unterhalb der Schwelle entsteht nur eine kleine Spannungsänderung. Oberhalb der Schwelle öffnen sich spannungsabhängige Na⁺-Kanäle. Bei gleicher Ausgangslage erreichen die einzelnen Aktionspotenziale trotz unterschiedlicher Reizstärke annähernd dieselbe Höhe.</p></details>
+          <p>Löse ein Aktionspotenzial aus. Wähle auf der Zeitachse je einen Punkt auf dem Anstieg und auf dem Abfall. Vergleiche die geöffneten Kanäle und die Richtungen der Ionenströme.</p>
+          <p>Erkläre anschließend, warum das Potenzial kurz unter den Ruhewert fällt.</p>
+          <details><summary>Erklärung anzeigen</summary><p>Beim Anstieg öffnen sich spannungsabhängige Na⁺-Kanäle, und Na⁺ strömt ein. Beim Abfall inaktivieren diese Kanäle, und K⁺ strömt durch geöffnete K⁺-Kanäle aus. Weil die K⁺-Leitfähigkeit vorübergehend erhöht bleibt, fällt das Potenzial kurz unter den Ruhewert.</p></details>
         </div>
       </section>
     </div>
