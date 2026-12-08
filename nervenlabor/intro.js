@@ -14,7 +14,7 @@ const NeuralIntro = (() => {
     dendrites: ["Dendriten", "Die verzweigten Fortsätze nehmen an vielen Stellen Signale anderer Nervenzellen auf.", 132, 112, 55],
     soma: ["Zellkörper", "Hier liegt der Zellkern. Der Zellkörper verarbeitet eintreffende Signale mit.", 255, 171, 53],
     axon: ["Axon", "Der lange Fortsatz leitet Aktionspotenziale vom Zellkörper zu den Endknöpfchen.", 472, 178, 75],
-    terminal: ["Endknöpfchen", "Am Endknöpfchen wird das Signal vom Motoneuron auf die Muskelfaser übertragen.", 669, 182, 53],
+    terminal: ["Endknöpfchen", "Endknöpfchen bilden Kontaktstellen, an denen die Nervenzelle Signale weitergibt.", 669, 182, 53],
   };
   const bilayerParts = {
     lipid: ["Phospholipide", "Die hydrophilen Köpfe zeigen zur wässrigen Umgebung. Die hydrophoben Schwänze liegen einander zugewandt im Inneren der Doppelschicht."],
@@ -133,15 +133,12 @@ const NeuralIntro = (() => {
     disc(ctx, 253, 172, 20, "#3b7882", "#d0f9ee", 1.8);
     disc(ctx, 257, 166, 6, "#d4bbee");
     stroke(ctx, "M310 178 L639 178", "#eac281", neuronPart === "axon" ? 9 : 6);
-    rounded(ctx, 692, 84, 37, 187, 15, "#9a605e6f", "#d78b83", 1.3);
-    for (let y = 105; y < 258; y += 17) stroke(ctx, "M699 " + y + " H721", "#f0ac9b8a", 1.6);
     stroke(ctx, "M638 178 Q649 175 659 137 Q667 126 686 125 M639 178 Q657 178 679 179 M638 178 Q650 179 658 215 Q663 234 684 234", "#f0c886", 4.5);
     for (const [x, y] of [[686, 125], [680, 179], [684, 234]]) disc(ctx, x, y, 5.3, "#ffe1a3");
     const [, , x, y, radius] = neuronParts[neuronPart];
     ring(ctx, x, y, radius);
     stroke(ctx, "M332 248 H621 M610 241 L621 248 L610 255", "#c5e0d4", 1.8);
     text(ctx, "Erregungsleitung", 477, 273, "#d3e6e1", 17, "center");
-    text(ctx, "Muskel", 712, 292, "#f5c2b0", 16, "center");
   }
 
   // Positions in the logical coordinates shared by drawing, pointer and keyboard input.
