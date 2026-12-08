@@ -185,7 +185,7 @@ function checklist(){
    const rows=competencies.filter(([,id])=>topics.find(t=>t.id===id).group===group);
    return '<section class="panel"><h2>'+group+'</h2>'+rows.map(([n,id,step,label,target,easy])=>{
      const block=[...blocks,...sources].find(b=>b.tasks.some(t=>t.id===target)), part=block.tasks.find(t=>t.id===target);
-     return '<article class="exam-task"><p class="eyebrow">Kompetenz '+n+'</p><p>'+esc(label)+'</p><p class="competency-easy">(für Alissa: '+esc(easy)+')</p><div class="actions"><label>Selbsteinschätzung <select data-skill="'+n+'" aria-label="Selbsteinschätzung Kompetenz '+n+'">'+["Offen","Noch üben","Mit Hilfe","Sicher"].map(s=>'<option '+(state.ratings[n]===s?'selected':'')+'>'+s+'</option>').join("")+'</select></label>'+link("thema/"+id+"/"+step,n===22?"Lernfolge beginnen":"Übung öffnen")+link((block.url?"abitur/":"fall/")+block.id+"/"+target,"Klausur · "+part.title)+'</div></article>';
+     return '<article class="exam-task"><p class="eyebrow">Kompetenz '+n+'</p><p>'+esc(label)+'</p><p class="competency-easy">('+esc(easy)+')</p><div class="actions"><label>Selbsteinschätzung <select data-skill="'+n+'" aria-label="Selbsteinschätzung Kompetenz '+n+'">'+["Offen","Noch üben","Mit Hilfe","Sicher"].map(s=>'<option '+(state.ratings[n]===s?'selected':'')+'>'+s+'</option>').join("")+'</select></label>'+link("thema/"+id+"/"+step,n===22?"Lernfolge beginnen":"Übung öffnen")+link((block.url?"abitur/":"fall/")+block.id+"/"+target,"Klausur · "+part.title)+'</div></article>';
    }).join("")+'</section>';
  }).join("");
  main.querySelectorAll("[data-skill]").forEach(s=>s.onchange=()=>{state.ratings[s.dataset.skill]=s.value;save();});
