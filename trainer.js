@@ -42,7 +42,7 @@ const routeFor=(t,i)=>"thema/"+t.id+"/"+(i+1);
 const storageSlots={
  kohlenstoff:["speicher","fotostationen",2,"rueckwege","strahlung",5],
  stickstoff:["landschaft-formen","landschaft-prozesse",2,3,4,5,"becken"],reflex:[1,"fuss","sport",3],
- motoneuron:["zeichnen","vier-teile",3],messung:["kurzmessung"],
+ motoneuron:["zeichnen","vier-teile"],messung:["kurzmessung"],
  membran:["anschnitt","eigenschaften","vorhersage","wege","transfer"],ionen:[1,"verteilung",2,3],
  ruhe:["selektiv",2],aktion:["kurvenfeld",2,"abfall-und-tiefpunkt","kurve"]
 };
@@ -183,9 +183,9 @@ function checklist(){
  const groups=["Ökologie","Neurobiologie","Vorläufig"];
  main.innerHTML='<h1>Meine Selbst-Checkliste</h1><p class="lede">Schätze dich ein und öffne die passende Übung oder Klausurteilaufgabe. Deine Einschätzung bleibt in diesem Browser gespeichert.</p>'+groups.map(group=>{
    const rows=competencies.filter(([,id])=>topics.find(t=>t.id===id).group===group);
-   return '<section class="panel"><h2>'+group+'</h2>'+rows.map(([n,id,step,label,target])=>{
+   return '<section class="panel"><h2>'+group+'</h2>'+rows.map(([n,id,step,label,target,easy])=>{
      const block=[...blocks,...sources].find(b=>b.tasks.some(t=>t.id===target)), part=block.tasks.find(t=>t.id===target);
-     return '<article class="exam-task"><p class="eyebrow">Kompetenz '+n+'</p><p>'+esc(label)+'</p><div class="actions"><label>Selbsteinschätzung <select data-skill="'+n+'" aria-label="Selbsteinschätzung Kompetenz '+n+'">'+["Offen","Noch üben","Mit Hilfe","Sicher"].map(s=>'<option '+(state.ratings[n]===s?'selected':'')+'>'+s+'</option>').join("")+'</select></label>'+link("thema/"+id+"/"+step,n===22?"Lernfolge beginnen":"Übung öffnen")+link((block.url?"abitur/":"fall/")+block.id+"/"+target,"Klausur · "+part.title)+'</div></article>';
+     return '<article class="exam-task"><p class="eyebrow">Kompetenz '+n+'</p><p>'+esc(label)+'</p><p class="competency-easy">(für Alissa: '+esc(easy)+')</p><div class="actions"><label>Selbsteinschätzung <select data-skill="'+n+'" aria-label="Selbsteinschätzung Kompetenz '+n+'">'+["Offen","Noch üben","Mit Hilfe","Sicher"].map(s=>'<option '+(state.ratings[n]===s?'selected':'')+'>'+s+'</option>').join("")+'</select></label>'+link("thema/"+id+"/"+step,n===22?"Lernfolge beginnen":"Übung öffnen")+link((block.url?"abitur/":"fall/")+block.id+"/"+target,"Klausur · "+part.title)+'</div></article>';
    }).join("")+'</section>';
  }).join("");
  main.querySelectorAll("[data-skill]").forEach(s=>s.onchange=()=>{state.ratings[s.dataset.skill]=s.value;save();});

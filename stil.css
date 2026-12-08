@@ -12,3 +12,6 @@
 .scene-case{height:clamp(170px,20vw,245px)}
 .scene-rail{aspect-ratio:1.85;border-radius:10px;margin-bottom:1.1rem}
 @media(max-width:740px){.scene-card{width:calc(100% + 32px);margin-inline:-16px;height:135px}.case-heading.illustrated{grid-template-columns:1fr;gap:0}.case-heading.illustrated>div{padding:18px}.scene-case{height:clamp(116px,32vw,175px)}.scene-rail{max-height:180px}}
+
+/* Alltagssprache direkt unter der unveränderten Kompetenz */
+.competency-easy{margin-top:-.25rem;color:#315b50;line-height:1.55}
